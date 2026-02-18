@@ -21,9 +21,9 @@ function App() {
       )
       const data = await response.json()
       
-      let filteredContent = data
+      let filteredContent = data.filter(recipe => recipe && recipe.title) // Filter out null recipes
       if (search) {
-        filteredContent = data.filter(recipe =>
+        filteredContent = filteredContent.filter(recipe =>
           recipe.title?.toLowerCase().includes(search.toLowerCase()) ||
           recipe.cuisine?.toLowerCase().includes(search.toLowerCase())
         )
